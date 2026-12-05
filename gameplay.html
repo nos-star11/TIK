@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Orbitron:wght@600;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1080px;
+    height: 1920px;
+    background: transparent;
+    font-family: 'Cairo', sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* الشريط العلوي فوق اللعبة مباشرة (132px - 214px) */
+  .top-bar {
+    position: absolute;
+    top: 132px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1000px;
+    height: 82px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 32px;
+    background: rgba(10, 14, 23, 0.88);
+    border: 1px solid rgba(0, 243, 255, 0.45);
+    border-radius: 16px;
+    box-shadow: 0 0 22px rgba(0, 243, 255, 0.16);
+    backdrop-filter: blur(8px);
+  }
+
+  .streamer-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px rgba(0, 243, 255, 0.65);
+  }
+
+  .live-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 42, 85, 0.14);
+    border: 1px solid #ff2a55;
+    padding: 8px 24px;
+    border-radius: 50px;
+    color: #ff2a55;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 2px;
+    box-shadow: 0 0 15px rgba(255, 42, 85, 0.25);
+  }
+
+  .live-dot {
+    width: 12px;
+    height: 12px;
+    background: #ff2a55;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ff2a55;
+    animation: pulse 1.5s infinite;
+  }
+
+  /* إطار القيم بلاي المطابق لمقاسك الحالي بالضبط (top: 237px, height: 892px) */
+  .gameplay-frame {
+    position: absolute;
+    top: 237px;
+    left: 2px;
+    width: 1076px;
+    height: 892px;
+    border: 2px solid rgba(0, 243, 255, 0.55);
+    border-radius: 12px;
+    box-shadow: 0 0 28px rgba(0, 243, 255, 0.18), inset 0 0 20px rgba(0, 243, 255, 0.12);
+    pointer-events: none;
+  }
+
+  .corner {
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    border-color: #00f3ff;
+    border-style: solid;
+  }
+  .tl { top: -2px; left: -2px; border-width: 5px 0 0 5px; border-radius: 12px 0 0 0; }
+  .tr { top: -2px; right: -2px; border-width: 5px 5px 0 0; border-radius: 0 12px 0 0; }
+  .bl { bottom: -2px; left: -2px; border-width: 0 0 5px 5px; border-radius: 0 0 0 12px; }
+  .br { bottom: -2px; right: -2px; border-width: 0 5px 5px 0; border-radius: 0 0 12px 0; }
+
+  /* شريط السوشيال ميديا تحت اللعبة مباشرة (1152px - 1228px) */
+  .socials-bar {
+    position: absolute;
+    top: 1152px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1000px;
+    height: 76px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 24px;
+    background: rgba(10, 14, 23, 0.9);
+    border: 1px solid rgba(188, 19, 254, 0.45);
+    border-radius: 16px;
+    box-shadow: 0 0 22px rgba(188, 19, 254, 0.16);
+    direction: ltr;
+  }
+
+  .social-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #e2e8f0;
+  }
+
+  .tag-kick { color: #53fc18; font-weight: 800; }
+  .tag-tiktok { color: #00f3ff; font-weight: 800; }
+  .tag-x { color: #bc13fe; font-weight: 800; }
+
+  /* ويدجت FAKE BLOOD +18 مدمج تحت شريط الحسابات */
+  .fake-blood-pill {
+    position: absolute;
+    top: 1248px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 26px;
+    background: rgba(14, 6, 10, 0.88);
+    border: 1.5px solid rgba(255, 30, 66, 0.75);
+    border-radius: 50px;
+    box-shadow: 0 0 22px rgba(255, 30, 66, 0.35), inset 0 0 12px rgba(255, 30, 66, 0.2);
+    overflow: hidden;
+    direction: ltr;
+    animation: fbGlow 2.8s ease-in-out infinite;
+  }
+
+  .fake-blood-pill::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 60, 90, 0.28), transparent);
+    transform: skewX(-25deg);
+    animation: shimmer 4s infinite;
+  }
+
+  .age-tag {
+    background: linear-gradient(135deg, #ff1e42 0%, #99001a 100%);
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 30px;
+    box-shadow: 0 0 12px rgba(255, 30, 66, 0.75);
+    animation: pulse18 1.8s ease-in-out infinite;
+  }
+
+  .fb-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #ff4d6d;
+    text-shadow: 0 0 10px rgba(255, 30, 66, 0.8);
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+  }
+  @keyframes fbGlow {
+    0%, 100% { box-shadow: 0 0 18px rgba(255, 30, 66, 0.3); border-color: rgba(255, 30, 66, 0.7); }
+    50% { box-shadow: 0 0 30px rgba(255, 30, 66, 0.65); border-color: rgba(255, 80, 110, 1); }
+  }
+  @keyframes pulse18 {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+  }
+  @keyframes shimmer {
+    0% { left: -100%; }
+    45%, 100% { left: 160%; }
+  }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="streamer-name">NAS</div>
+    <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+  </div>
+
+  <div class="gameplay-frame">
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+  </div>
+
+  <div class="socials-bar">
+    <div class="social-item"><span class="tag-kick">KICK</span> kick.com/An_s</div>
+    <div class="social-item"><span class="tag-tiktok">TIKTOK</span> @ANS</div>
+    <div class="social-item"><span class="tag-x">X</span> @77BP</div>
+  </div>
+
+  <div class="fake-blood-pill">
+    <span class="age-tag">+18</span>
+    <span class="fb-label">FAKE BLOOD</span>
+  </div>
+</body>
+</html>
