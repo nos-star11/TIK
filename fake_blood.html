@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 600px;
+    height: 160px;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .fb-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 30px;
+    background: rgba(14, 6, 10, 0.88);
+    border: 1.5px solid rgba(255, 30, 66, 0.75);
+    border-radius: 50px;
+    box-shadow: 0 0 25px rgba(255, 30, 66, 0.35), inset 0 0 15px rgba(255, 30, 66, 0.2);
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+    animation: borderGlow 2.8s ease-in-out infinite;
+  }
+
+  /* تأثير لمعة سريعة تمر على الشارة */
+  .fb-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 60, 90, 0.28), transparent);
+    transform: skewX(-25deg);
+    animation: shimmer 4s infinite;
+  }
+
+  .age-badge {
+    background: linear-gradient(135deg, #ff1e42 0%, #99001a 100%);
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 900;
+    padding: 6px 14px;
+    border-radius: 30px;
+    letter-spacing: 1px;
+    box-shadow: 0 0 14px rgba(255, 30, 66, 0.7);
+    animation: pulse18 1.8s ease-in-out infinite;
+  }
+
+  .fb-text {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #ff4d6d;
+    text-shadow: 0 0 12px rgba(255, 30, 66, 0.8);
+    position: relative;
+  }
+
+  .drop-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff1e42;
+    box-shadow: 0 0 10px #ff1e42;
+    animation: blink 1.4s infinite;
+  }
+
+  @keyframes borderGlow {
+    0%, 100% { box-shadow: 0 0 20px rgba(255, 30, 66, 0.3), inset 0 0 12px rgba(255, 30, 66, 0.15); border-color: rgba(255, 30, 66, 0.7); }
+    50% { box-shadow: 0 0 32px rgba(255, 30, 66, 0.65), inset 0 0 20px rgba(255, 30, 66, 0.35); border-color: rgba(255, 80, 110, 1); }
+  }
+
+  @keyframes pulse18 {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  @keyframes shimmer {
+    0% { left: -100%; }
+    45%, 100% { left: 160%; }
+  }
+</style>
+</head>
+<body>
+  <div class="fb-container">
+    <div class="age-badge">+18</div>
+    <div class="fb-text">FAKE BLOOD</div>
+    <div class="drop-dot"></div>
+  </div>
+</body>
+</html>
