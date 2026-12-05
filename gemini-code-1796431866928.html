@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    height: 1920px;
+    background-color: #050811;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* توهجات نيون محيطية نابضة */
+  .ambient-glow {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 20% 18%, rgba(0, 243, 255, 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 80% 82%, rgba(255, 42, 85, 0.20) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(83, 252, 24, 0.08) 0%, transparent 55%);
+    animation: glowPulse 6s ease-in-out infinite alternate;
+  }
+
+  /* شبكة سايبربانك متحركة */
+  .cyber-grid {
+    position: absolute;
+    inset: -60px;
+    background-image: 
+      linear-gradient(rgba(0, 243, 255, 0.09) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, rgba(0, 243, 255, 0.09) 1.5px, transparent 1.5px);
+    background-size: 60px 60px;
+    animation: gridScroll 3s linear infinite;
+  }
+
+  /* خطوط مسح ضوئية خفيفة */
+  .scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 4px,
+      rgba(0, 0, 0, 0.35) 5px,
+      rgba(0, 0, 0, 0.35) 6px
+    );
+    pointer-events: none;
+  }
+
+  /* جزيئات نيون متحركة للأعلى */
+  .particles span {
+    position: absolute;
+    bottom: -30px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00f3ff;
+    box-shadow: 0 0 14px #00f3ff, 0 0 28px #00f3ff;
+    animation: floatUp linear infinite;
+  }
+
+  .particles span:nth-child(1) { left: 12%; animation-duration: 9s; animation-delay: 0s; }
+  .particles span:nth-child(2) { left: 28%; animation-duration: 12s; animation-delay: 2s; background: #53fc18; box-shadow: 0 0 14px #53fc18; }
+  .particles span:nth-child(3) { left: 45%; animation-duration: 8s; animation-delay: 4s; width: 4px; height: 4px; }
+  .particles span:nth-child(4) { left: 63%; animation-duration: 11s; animation-delay: 1s; background: #ff2a55; box-shadow: 0 0 14px #ff2a55; }
+  .particles span:nth-child(5) { left: 79%; animation-duration: 10s; animation-delay: 3s; }
+  .particles span:nth-child(6) { left: 90%; animation-duration: 13s; animation-delay: 5s; background: #53fc18; box-shadow: 0 0 14px #53fc18; }
+
+  @keyframes gridScroll {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(60px); }
+  }
+
+  @keyframes glowPulse {
+    0% { opacity: 0.7; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.06); }
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    15% { opacity: 0.9; }
+    85% { opacity: 0.9; }
+    100% { transform: translateY(-1980px) scale(0.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+  <div class="cyber-grid"></div>
+  <div class="particles">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </div>
+  <div class="scanlines"></div>
+</body>
+</html>
